@@ -317,8 +317,8 @@ def save_csv(hash_dict, timestamp, store):
                 fwriter.writerow(headers)
             output_key = list(hash_dict["output_data"].keys())[0]
             fwriter.writerow([timestamp, hash_dict["timestamp"]["disengage"], hash_dict["timestamp"]["engage"]] +
-                        list(hash_dict["input_data"].keys()) + list(hash_dict["input_data"].values()) +
-                        list(hash_dict["code"].keys())       + list(hash_dict["code"].values()) +
+                        list(hash_dict["input_data"].keys()) +
+                        list(hash_dict["code"].keys()) +
                         [ output_key ] +
                         list(chain.from_iterable((i, j) for (i, j) in zip(hash_dict["output_data"][output_key].keys(),
                                                                           hash_dict["output_data"][output_key].values()))))
