@@ -143,10 +143,6 @@ def hash_input(input_data):
     """
     if os.path.isdir(input_data):
         return hash_dir_full(input_data)
-    elif os.path.isfile(input_data):
-        return hash_file(input_data).hexdigest()
-    else:
-        raise AssertionError("Provided input {} is not a file or directory".format(input_data))
 
 
 def hash_output(output_data):
