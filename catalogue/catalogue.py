@@ -164,10 +164,6 @@ def hash_output(output_data):
     """
     if os.path.isdir(output_data):
         return hash_dir_by_file(output_data)
-    elif os.path.isfile(output_data):
-        return {output_data: hash_file(output_data).hexdigest()}
-    else:
-        raise AssertionError("Provided input {} is not a file or directory".format(output_data))
 
 
 def hash_code(repo_path):
