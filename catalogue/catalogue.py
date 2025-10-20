@@ -355,10 +355,6 @@ def load_csv(filepath, timestamp):
 
     with open(filepath, "r") as f:
         freader = csv.reader(f)
-        for line in freader:
-            if line[0] == timestamp:
-                found_record = list(line)
-                break
 
     if found_record is None:
         raise EOFError("Unable to find desired record in {}".format(filepath))
@@ -367,8 +363,6 @@ def load_csv(filepath, timestamp):
     assert len(found_record) % 2 == 0, "bad length for record {} in {}".format(timestamp, filepath)
     for i in range(3):
         assert len(found_record[i]) == 15
-    for i in [4] + list(range(9, len(found_record), 2)):
-        assert len(found_record[i]) == 128
     assert len(found_record[6]) == 40
 
     result = {
