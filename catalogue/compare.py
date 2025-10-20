@@ -106,24 +106,5 @@ def print_comparison(compare_dict):
 
     Accepts the dictionary output from `compare_hashes` (mapping a string to a list), no return value.
     """
-
-    try:
-        matches = compare_dict["matches"]
-        differs = compare_dict["differs"]
-        failures = compare_dict["failures"]
-    except KeyError:
-        raise KeyError("comparison dictionary input to print_comparison is missing a value")
-
-    print("\n".join([
-            "NOTE we expect the timestamp hashes to differ.",
-            "\nhashes differ in {} places:".format(len(differs)),
-            "===========================",
-            *differs,
-            "\nhashes match in {} places:".format(len(matches)),
-            "==========================",
-            *matches,
-            "\nhashes could not be compared in {} places:".format(len(failures)),
-            "==========================================",
-            *failures,
-            ""
-            ]))
+    """TODO: Implement this function"""
+    pass

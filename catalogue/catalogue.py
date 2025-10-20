@@ -7,6 +7,19 @@ import git
 from git import InvalidGitRepositoryError, RepositoryDirtyError
 
 def hash_file(filepath, m=None):
+
+    with open(filepath, 'rb') as f:
+        # The following construction lets us read f in chunks,
+        # instead of loading an arbitrary file in all at once.
+        while True:
+            b = f.read(2**10)
+            if not b:
+                break
+            m.update(b)
+
+
+    if m is None:
+        m = hashlib.sha512()
     '''
     Hash the contents of a file
 
@@ -21,21 +34,8 @@ def hash_file(filepath, m=None):
     -------
     hashlib hash object
     '''
-    assert os.path.exists(filepath), "Path {} does not exist".format(filepath)
-
-
-    if m is None:
-        m = hashlib.sha512()
-
-    with open(filepath, 'rb') as f:
-        # The following construction lets us read f in chunks,
-        # instead of loading an arbitrary file in all at once.
-        while True:
-            b = f.read(2**10)
-            if not b:
-                break
-            m.update(b)
     return m
+    assert os.path.exists(filepath), "Path {} does not exist".format(filepath)
 
 
 def modified_walk(folder, ignore_subdirs=[], ignore_exts=[], ignore_dot_files=True):
@@ -76,7 +76,7 @@ def modified_walk(folder, ignore_subdirs=[], ignore_exts=[], ignore_dot_files=Tr
 
 
 def hash_dir_by_file(folder, **kwargs):
-    '''
+    """
     Create a dictionary mapping filepaths to hashes. Includes all files
     inside folder unless they meet some ignore criteria. See modified_walk
     for details.
@@ -91,14 +91,9 @@ def hash_dir_by_file(folder, **kwargs):
     Returns
     -------
     dict (str : str)
-    '''
-    assert os.path.exists(folder), "Path {} does not exist".format(folder)
-    assert os.path.isdir(folder), "Provided input {} not a directory".format(folder)
-
-    hashes = {}
-    for path in modified_walk(folder, **kwargs):
-        hashes[path] = hash_file(path).hexdigest()
-    return hashes
+    """
+    """TODO: Implement this function"""
+    pass
 
 
 def hash_dir_full(folder, **kwargs):
