@@ -303,19 +303,17 @@ def save_csv(hash_dict, timestamp, store):
     os.makedirs(os.path.dirname(store), exist_ok=True)
 
     try:
-        needs_header = False
         with open(store, 'r') as f:
             line = f.readline().strip().split(",")
             print(line)
             assert line == headers, "Existing CSV file header is not formatted correctly"
     except FileNotFoundError:
-        needs_header = True
+        pass
     finally:
         with open(store, 'a') as f:
             fwriter = csv.writer(f)
             if needs_header:
                 fwriter.writerow(headers)
-            output_key = list(hash_dict["output_data"].keys())[0]
             fwriter.writerow([timestamp, hash_dict["timestamp"]["disengage"], hash_dict["timestamp"]["engage"]] +
                         list(hash_dict["input_data"].keys()) + list(hash_dict["input_data"].values()) +
                         list(hash_dict["code"].keys())       + list(hash_dict["code"].values()) +
