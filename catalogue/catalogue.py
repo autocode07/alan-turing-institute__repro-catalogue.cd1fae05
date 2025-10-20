@@ -31,7 +31,7 @@ def hash_file(filepath, m=None):
         # The following construction lets us read f in chunks,
         # instead of loading an arbitrary file in all at once.
         while True:
-            b = f.read(2**10)
+            b = f.read(2 ** 10)
             if not b:
                 break
             m.update(b)
