@@ -102,7 +102,7 @@ def hash_dir_by_file(folder, **kwargs):
 
 
 def hash_dir_full(folder, **kwargs):
-    '''
+    """
     Creates a hash and sequentially updates it with each file in folder.
     Includes all files inside folder unless they meet some ignore criteria
     detailed in :func:`modified_walk`.
@@ -117,12 +117,12 @@ def hash_dir_full(folder, **kwargs):
     Returns
     -------
     str
-    '''
+    """
     assert os.path.exists(folder), "Path {} does not exist".format(folder)
     assert os.path.isdir(folder), "Provided input {} not a directory".format(folder)
 
     m = hashlib.sha512()
-    for path in sorted(modified_walk(folder, **kwargs)):
+    for path in modified_walk(folder, **kwargs):
         m = hash_file(path, m)
     return m.hexdigest()
 
