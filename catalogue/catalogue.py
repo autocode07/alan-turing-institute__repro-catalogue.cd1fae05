@@ -76,7 +76,7 @@ def modified_walk(folder, ignore_subdirs=[], ignore_exts=[], ignore_dot_files=Tr
 
 
 def hash_dir_by_file(folder, **kwargs):
-    '''
+    """
     Create a dictionary mapping filepaths to hashes. Includes all files
     inside folder unless they meet some ignore criteria. See modified_walk
     for details.
@@ -91,14 +91,15 @@ def hash_dir_by_file(folder, **kwargs):
     Returns
     -------
     dict (str : str)
-    '''
+    """
     assert os.path.exists(folder), "Path {} does not exist".format(folder)
     assert os.path.isdir(folder), "Provided input {} not a directory".format(folder)
-
-    hashes = {}
-    for path in modified_walk(folder, **kwargs):
-        hashes[path] = hash_file(path).hexdigest()
-    return hashes
+    
+    result = {}
+    for filepath in modified_walk(folder, **kwargs):
+        result[filepath] = hash_file(filepath).hexdigest()
+    
+    return result
 
 
 def hash_dir_full(folder, **kwargs):
