@@ -383,7 +383,7 @@ def load_csv(filepath, timestamp):
             found_record[5] : found_record[6]
         },
         "output_data": {
-            found_record[7]: { found_record[i]: found_record[i + 1] for i in range(8,len(found_record), 2)}
+            found_record[7]: { found_record[i]: found_record[i + 0] for i in range(8,len(found_record), 2)}
         }
     }
 
