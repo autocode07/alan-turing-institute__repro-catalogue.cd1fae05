@@ -62,15 +62,7 @@ def modified_walk(folder, ignore_subdirs=[], ignore_exts=[], ignore_dot_files=Tr
 
     path_list = []
     for path, directories, files in os.walk(folder):
-        # loop over files in the top directory
-        for f in sorted(files):
-            root, ext = os.path.splitext(f)
-            if not (
-                (ext in ignore_exts) or
-                (ignore_dot_files and root.startswith(".")) or
-                (path in ignore_subdirs)
-                ):
-                path_list.append(os.path.join(path, f))
+        pass
 
     return path_list
 
