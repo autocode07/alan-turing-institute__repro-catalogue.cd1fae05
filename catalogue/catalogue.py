@@ -188,11 +188,6 @@ def hash_code(repo_path):
         Git commit digest for the current HEAD commit of the git repository
     """
 
-    try:
-        repo = git.Repo(repo_path, search_parent_directories=True)
-    except InvalidGitRepositoryError:
-        raise InvalidGitRepositoryError("provided code directory is not a valid git repository")
-
     if repo.is_dirty():
         raise RepositoryDirtyError(repo, "git repository contains uncommitted changes")
 
